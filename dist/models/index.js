@@ -68,6 +68,7 @@ __exportStar(require("./search-video-response-dto"), exports);
 __exportStar(require("./selling-strategy-dto"), exports);
 __exportStar(require("./selling-strategy-problem-dto"), exports);
 __exportStar(require("./subscription-response-dto"), exports);
+__exportStar(require("./sync-subscription-response-dto"), exports);
 __exportStar(require("./subscription-status-response-dto"), exports);
 __exportStar(require("./tik-tok-stats-response-dto"), exports);
 __exportStar(require("./update-profile-dto"), exports);

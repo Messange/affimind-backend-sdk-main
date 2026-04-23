@@ -186,6 +186,32 @@ const StripeApiAxiosParamCreator = function (configuration) {
             };
         }),
         /**
+         * Re-sync subscription plan from Stripe into the database.
+         * @summary Re-sync subscription plan from Stripe
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        stripeControllerSyncSubscription: (...args_1) => __awaiter(this, [...args_1], void 0, function* (options = {}) {
+            const localVarPath = `/v1/stripe/sync-subscription`;
+            const localVarUrlObj = new URL(localVarPath, common_1.DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+            const localVarRequestOptions = Object.assign(Object.assign({ method: 'POST' }, baseOptions), options);
+            const localVarHeaderParameter = {};
+            const localVarQueryParameter = {};
+            // authentication JWT-auth required
+            yield (0, common_1.setBearerAuthToObject)(localVarHeaderParameter, configuration);
+            (0, common_1.setSearchParams)(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = Object.assign(Object.assign(Object.assign({}, localVarHeaderParameter), headersFromBaseOptions), options.headers);
+            return {
+                url: (0, common_1.toPathString)(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        }),
+        /**
          *
          * @summary Stripe webhook endpoint
          * @param {string} stripeSignature
@@ -304,6 +330,21 @@ const StripeApiFp = function (configuration) {
             });
         },
         /**
+         * Re-sync subscription plan from Stripe into the database.
+         * @summary Re-sync subscription plan from Stripe
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        stripeControllerSyncSubscription(options) {
+            return __awaiter(this, void 0, void 0, function* () {
+                var _a, _b, _c;
+                const localVarAxiosArgs = yield localVarAxiosParamCreator.stripeControllerSyncSubscription(options);
+                const index = (_a = configuration === null || configuration === void 0 ? void 0 : configuration.serverIndex) !== null && _a !== void 0 ? _a : 0;
+                const operationBasePath = (_c = (_b = base_1.operationServerMap['StripeApi.stripeControllerSyncSubscription']) === null || _b === void 0 ? void 0 : _b[index]) === null || _c === void 0 ? void 0 : _c.url;
+                return (axios, basePath) => (0, common_1.createRequestFunction)(localVarAxiosArgs, axios_1.default, base_1.BASE_PATH, configuration)(axios, operationBasePath || basePath);
+            });
+        },
+        /**
          *
          * @summary Stripe webhook endpoint
          * @param {string} stripeSignature
@@ -377,6 +418,15 @@ const StripeApiFactory = function (configuration, basePath, axios) {
             return localVarFp.stripeControllerVerifyCheckoutSession(verifyCheckoutSessionDto, options).then((request) => request(axios, basePath));
         },
         /**
+         * Re-sync subscription plan from Stripe into the database.
+         * @summary Re-sync subscription plan from Stripe
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        stripeControllerSyncSubscription(options) {
+            return localVarFp.stripeControllerSyncSubscription(options).then((request) => request(axios, basePath));
+        },
+        /**
          *
          * @summary Stripe webhook endpoint
          * @param {string} stripeSignature
@@ -447,6 +497,17 @@ class StripeApi extends base_1.BaseAPI {
      */
     stripeControllerVerifyCheckoutSession(verifyCheckoutSessionDto, options) {
         return (0, exports.StripeApiFp)(this.configuration).stripeControllerVerifyCheckoutSession(verifyCheckoutSessionDto, options).then((request) => request(this.axios, this.basePath));
+    }
+    /**
+     * Re-sync subscription plan from Stripe into the database. Safe to call
+     * when the app shows a lower plan than Stripe. Idempotent.
+     * @summary Re-sync subscription plan from Stripe
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof StripeApi
+     */
+    stripeControllerSyncSubscription(options) {
+        return (0, exports.StripeApiFp)(this.configuration).stripeControllerSyncSubscription(options).then((request) => request(this.axios, this.basePath));
     }
     /**
      *

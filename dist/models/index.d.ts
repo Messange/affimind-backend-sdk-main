@@ -52,6 +52,7 @@ export * from './search-video-response-dto';
 export * from './selling-strategy-dto';
 export * from './selling-strategy-problem-dto';
 export * from './subscription-response-dto';
+export * from './sync-subscription-response-dto';
 export * from './subscription-status-response-dto';
 export * from './tik-tok-stats-response-dto';
 export * from './update-profile-dto';

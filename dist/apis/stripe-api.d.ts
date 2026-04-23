@@ -19,6 +19,7 @@ import { CreateCheckoutSessionDto } from '../models';
 import { PricingResponseDto } from '../models';
 import { VerifyCheckoutSessionDto } from '../models';
 import { VerifyCheckoutSessionResponseDto } from '../models';
+import { SyncSubscriptionResponseDto } from '../models';
 /**
  * StripeApi - axios parameter creator
  * @export
@@ -61,6 +62,13 @@ export declare const StripeApiAxiosParamCreator: (configuration?: Configuration)
      * @throws {RequiredError}
      */
     stripeControllerVerifyCheckoutSession: (verifyCheckoutSessionDto: VerifyCheckoutSessionDto, options?: RawAxiosRequestConfig) => Promise<RequestArgs>;
+    /**
+     * Re-sync subscription plan from Stripe into the database.
+     * @summary Re-sync subscription plan from Stripe
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    stripeControllerSyncSubscription: (options?: RawAxiosRequestConfig) => Promise<RequestArgs>;
     /**
      *
      * @summary Stripe webhook endpoint
@@ -113,6 +121,13 @@ export declare const StripeApiFp: (configuration?: Configuration) => {
      */
     stripeControllerVerifyCheckoutSession(verifyCheckoutSessionDto: VerifyCheckoutSessionDto, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<VerifyCheckoutSessionResponseDto>>;
     /**
+     * Re-sync subscription plan from Stripe into the database.
+     * @summary Re-sync subscription plan from Stripe
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    stripeControllerSyncSubscription(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SyncSubscriptionResponseDto>>;
+    /**
      *
      * @summary Stripe webhook endpoint
      * @param {string} stripeSignature
@@ -163,6 +178,13 @@ export declare const StripeApiFactory: (configuration?: Configuration, basePath?
      * @throws {RequiredError}
      */
     stripeControllerVerifyCheckoutSession(verifyCheckoutSessionDto: VerifyCheckoutSessionDto, options?: any): AxiosPromise<VerifyCheckoutSessionResponseDto>;
+    /**
+     * Re-sync subscription plan from Stripe into the database.
+     * @summary Re-sync subscription plan from Stripe
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    stripeControllerSyncSubscription(options?: any): AxiosPromise<SyncSubscriptionResponseDto>;
     /**
      *
      * @summary Stripe webhook endpoint
@@ -221,6 +243,15 @@ export declare class StripeApi extends BaseAPI {
      * @memberof StripeApi
      */
     stripeControllerVerifyCheckoutSession(verifyCheckoutSessionDto: VerifyCheckoutSessionDto, options?: RawAxiosRequestConfig): Promise<import("axios").AxiosResponse<VerifyCheckoutSessionResponseDto, any, {}>>;
+    /**
+     * Re-sync subscription plan from Stripe into the database. Safe to call
+     * when the app shows a lower plan than Stripe. Idempotent.
+     * @summary Re-sync subscription plan from Stripe
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof StripeApi
+     */
+    stripeControllerSyncSubscription(options?: RawAxiosRequestConfig): Promise<import("axios").AxiosResponse<SyncSubscriptionResponseDto, any, {}>>;
     /**
      *
      * @summary Stripe webhook endpoint
